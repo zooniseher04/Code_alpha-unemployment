@@ -1,0 +1,6 @@
+{
+  "name": "India Unemployment Insights",
+  "description": "Interactive data-journalism analytics dashboard exploring India's monthly unemployment rate, labour participation, rural-urban divides, and Covid-19 lockdown impact across 28 states and union territories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
