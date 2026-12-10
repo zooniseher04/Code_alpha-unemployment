@@ -8,7 +8,7 @@ import {
   TrendingUp,
   Upload,
 } from 'lucide-react';
-import { DragEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { DragEvent, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -21,17 +21,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { CovidImpactSection } from './components/CovidImpactSection';
 import { DataQualityPanel } from './components/DataQualityPanel';
-import { DataTableSection } from './components/DataTableSection';
 import { FilterBar } from './components/FilterBar';
-import { HowBuiltSection } from './components/HowBuiltSection';
-import { InsightsPolicySection } from './components/InsightsPolicySection';
 import { KpiCard } from './components/KpiCard';
-import { RegionalViewSection } from './components/RegionalViewSection';
-import { RuralUrbanSection } from './components/RuralUrbanSection';
-import { SeasonalityScatterSection } from './components/SeasonalityScatterSection';
-import { TrendExplorerSection } from './components/TrendExplorerSection';
 import { EMBEDDED_UNEMPLOYMENT_CSV } from './data/embeddedCsv';
 import { GlobalFilters } from './types/unemployment';
 import {
@@ -43,6 +35,56 @@ import {
   generateDynamicInsights,
   parseAndCleanCsv,
 } from './utils/dataEngine';
+
+const TrendExplorerSection = lazy(() =>
+  import('./components/TrendExplorerSection').then((m) => ({
+    default: m.TrendExplorerSection,
+  }))
+);
+const CovidImpactSection = lazy(() =>
+  import('./components/CovidImpactSection').then((m) => ({
+    default: m.CovidImpactSection,
+  }))
+);
+const RegionalViewSection = lazy(() =>
+  import('./components/RegionalViewSection').then((m) => ({
+    default: m.RegionalViewSection,
+  }))
+);
+const RuralUrbanSection = lazy(() =>
+  import('./components/RuralUrbanSection').then((m) => ({
+    default: m.RuralUrbanSection,
+  }))
+);
+const SeasonalityScatterSection = lazy(() =>
+  import('./components/SeasonalityScatterSection').then((m) => ({
+    default: m.SeasonalityScatterSection,
+  }))
+);
+const InsightsPolicySection = lazy(() =>
+  import('./components/InsightsPolicySection').then((m) => ({
+    default: m.InsightsPolicySection,
+  }))
+);
+const DataTableSection = lazy(() =>
+  import('./components/DataTableSection').then((m) => ({
+    default: m.DataTableSection,
+  }))
+);
+const HowBuiltSection = lazy(() =>
+  import('./components/HowBuiltSection').then((m) => ({
+    default: m.HowBuiltSection,
+  }))
+);
+
+function SectionSkeleton({ heightClass = 'h-80' }: { heightClass?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`${heightClass} w-full animate-pulse rounded-2xl border border-slate-200/80 bg-white/80 dark:border-slate-800 dark:bg-[#111827]/80`}
+    />
+  );
+}
 
 const DEFAULT_FILTERS: GlobalFilters = {
   area: 'All',
@@ -429,8 +471,8 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="mt-3 h-52 w-full sm:h-56">
-                  <ResponsiveContainer width="100%" height="100%">
+                <div className="mt-3 h-52 w-full min-w-0 sm:h-56">
+                  <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <AreaChart
                       data={heroSeries}
                       margin={{ top: 20, right: 14, left: 4, bottom: 6 }}
@@ -512,6 +554,7 @@ export default function App() {
                         fill="url(#heroIndigoGrad)"
                         dot={{ r: 2.5, fill: '#818CF8', strokeWidth: 0 }}
                         activeDot={{ r: 5, fill: '#FF5A4E' }}
+                        isAnimationActive={false}
                       />
                       {heroPeakPoint && (
                         <ReferenceDot
@@ -726,63 +769,89 @@ export default function App() {
         />
 
         {/* Section 2: Trend Explorer */}
-        <TrendExplorerSection
-          filteredRows={filteredRows}
-          allStates={allStates}
-          weightMode={filters.weightMode}
-          isDark={isDark}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-        />
+        <div id="trends" className="scroll-mt-18">
+          <Suspense fallback={<SectionSkeleton heightClass="h-96" />}>
+            <TrendExplorerSection
+              filteredRows={filteredRows}
+              allStates={allStates}
+              weightMode={filters.weightMode}
+              isDark={isDark}
+              onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+            />
+          </Suspense>
+        </div>
 
         {/* Section 3: Covid-19 Impact */}
-        <CovidImpactSection
-          allRows={areaStateFilteredRows}
-          areaLabel={areaContextLabel}
-          weightMode={filters.weightMode}
-          isDark={isDark}
-          onSelectState={(st) => setSelectedDrawerState(st)}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-        />
+        <div id="covid-impact" className="scroll-mt-18">
+          <Suspense fallback={<SectionSkeleton heightClass="h-[520px]" />}>
+            <CovidImpactSection
+              allRows={areaStateFilteredRows}
+              areaLabel={areaContextLabel}
+              weightMode={filters.weightMode}
+              isDark={isDark}
+              onSelectState={(st) => setSelectedDrawerState(st)}
+              onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+            />
+          </Suspense>
+        </div>
 
         {/* Section 4: Regional View + State Drawer */}
-        <RegionalViewSection
-          allRows={parsed.rows}
-          filteredRows={filteredRows}
-          weightMode={filters.weightMode}
-          isDark={isDark}
-          selectedState={selectedDrawerState}
-          onSelectState={setSelectedDrawerState}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-        />
+        <div id="regions" className="scroll-mt-18">
+          <Suspense fallback={<SectionSkeleton heightClass="h-[580px]" />}>
+            <RegionalViewSection
+              allRows={parsed.rows}
+              filteredRows={filteredRows}
+              weightMode={filters.weightMode}
+              isDark={isDark}
+              selectedState={selectedDrawerState}
+              onSelectState={setSelectedDrawerState}
+              onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+            />
+          </Suspense>
+        </div>
 
         {/* Section 5: Rural vs Urban */}
-        <RuralUrbanSection
-          filteredRows={filteredRows}
-          weightMode={filters.weightMode}
-          isDark={isDark}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-        />
+        <Suspense fallback={<SectionSkeleton heightClass="h-80" />}>
+          <RuralUrbanSection
+            filteredRows={filteredRows}
+            weightMode={filters.weightMode}
+            isDark={isDark}
+            onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+          />
+        </Suspense>
 
         {/* Section 6 & 7: Seasonality & LFPR Scatter */}
-        <SeasonalityScatterSection
-          filteredRows={filteredRows}
-          weightMode={filters.weightMode}
-          isDark={isDark}
-          onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-        />
+        <Suspense fallback={<SectionSkeleton heightClass="h-96" />}>
+          <SeasonalityScatterSection
+            filteredRows={filteredRows}
+            weightMode={filters.weightMode}
+            isDark={isDark}
+            onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+          />
+        </Suspense>
 
         {/* Section 8: Insights & Policy */}
-        <InsightsPolicySection insights={dynamicInsights} />
+        <div id="insights" className="scroll-mt-18">
+          <Suspense fallback={<SectionSkeleton heightClass="h-72" />}>
+            <InsightsPolicySection insights={dynamicInsights} />
+          </Suspense>
+        </div>
 
         {/* Section 9: Data Table & Export */}
-        <DataTableSection
-          rows={filteredRows}
-          isDark={isDark}
-          onSelectState={(st) => setSelectedDrawerState(st)}
-        />
+        <div id="data-table" className="scroll-mt-18">
+          <Suspense fallback={<SectionSkeleton heightClass="h-96" />}>
+            <DataTableSection
+              rows={filteredRows}
+              isDark={isDark}
+              onSelectState={(st) => setSelectedDrawerState(st)}
+            />
+          </Suspense>
+        </div>
 
         {/* Section 10: How I Built This (Python equivalent) */}
-        <HowBuiltSection />
+        <Suspense fallback={<SectionSkeleton heightClass="h-20" />}>
+          <HowBuiltSection />
+        </Suspense>
 
         <footer className="border-t border-slate-200 pt-6 pb-8 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

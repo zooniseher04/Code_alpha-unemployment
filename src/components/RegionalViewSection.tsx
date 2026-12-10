@@ -264,10 +264,10 @@ export function RegionalViewSection({
   const monthCols = Math.max(1, heatmapData.months.length);
 
   return (
-    <section id="regions" className="space-y-6" aria-label="Regional state-by-state view">
+    <section className="space-y-6" aria-label="Regional state-by-state view">
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Ranked Horizontal Bar (Every bar labelled) */}
-        <div className="xl:col-span-5">
+        <div className="min-w-0 xl:col-span-5">
           <ChartCard
             eyebrow="Regional Averages"
             eyebrowTone="indigo"
@@ -284,8 +284,8 @@ export function RegionalViewSection({
             isEmpty={rankedStates.length === 0}
             onResetFilters={onResetFilters}
           >
-            <div style={{ height: `${rankedChartHeight}px` }} className="w-full">
-              <ResponsiveContainer width="100%" height="100%">
+            <div style={{ height: `${rankedChartHeight}px` }} className="w-full min-w-0">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart
                   data={rankedStates}
                   layout="vertical"
@@ -319,6 +319,7 @@ export function RegionalViewSection({
                   <Bar
                     dataKey="overallRate"
                     radius={[0, 4, 4, 0]}
+                    isAnimationActive={false}
                     onClick={(entry) => {
                       const st = (entry as unknown as { payload?: { state?: string } })?.payload?.state;
                       if (st) onSelectState(st);
@@ -345,7 +346,7 @@ export function RegionalViewSection({
         </div>
 
         {/* Heatmap + India Tile Map */}
-        <div className="space-y-6 xl:col-span-7">
+        <div className="min-w-0 space-y-6 xl:col-span-7">
           <ChartCard
             eyebrow="State × Month Matrix"
             eyebrowTone="coral"
@@ -620,8 +621,8 @@ export function RegionalViewSection({
               <h4 className="text-xs font-semibold text-slate-900 dark:text-white">
                 Monthly Trajectory: Rural vs Urban (%)
               </h4>
-              <div className="mt-3 h-56 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="mt-3 h-56 w-full min-w-0">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <LineChart data={drawerStats.trend} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                     <XAxis
@@ -658,6 +659,7 @@ export function RegionalViewSection({
                       stroke="#14B8A6"
                       strokeWidth={2.2}
                       dot={{ r: 2.5 }}
+                      isAnimationActive={false}
                       connectNulls
                     />
                     <Line
@@ -668,6 +670,7 @@ export function RegionalViewSection({
                       strokeWidth={2.2}
                       strokeDasharray="4 2"
                       dot={{ r: 2.5 }}
+                      isAnimationActive={false}
                       connectNulls
                     />
                   </LineChart>

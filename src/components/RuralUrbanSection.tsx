@@ -79,7 +79,7 @@ export function RuralUrbanSection({
 
   return (
     <section id="rural-urban" className="grid grid-cols-1 gap-6 lg:grid-cols-12" aria-label="Rural vs Urban comparison">
-      <div className="lg:col-span-5">
+      <div className="min-w-0 lg:col-span-5">
         <ChartCard
           eyebrow="Rural vs Urban Split"
           eyebrowTone="teal"
@@ -108,8 +108,8 @@ export function RuralUrbanSection({
             </span>
           }
         >
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-72 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart data={periodComparison} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
@@ -135,15 +135,15 @@ export function RuralUrbanSection({
                   formatter={(v: unknown, name: unknown) => [`${Number(v).toFixed(1)}%`, String(name)]}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="Rural" fill="#14B8A6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Urban" fill="#8B5CF6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Rural" fill="#14B8A6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="Urban" fill="#8B5CF6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </ChartCard>
       </div>
 
-      <div className="lg:col-span-7">
+      <div className="min-w-0 lg:col-span-7">
         <ChartCard
           eyebrow="Urban–Rural Trajectory"
           eyebrowTone="violet"
@@ -156,8 +156,8 @@ export function RuralUrbanSection({
           isEmpty={monthlyComparison.length === 0}
           onResetFilters={onResetFilters}
         >
-          <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-72 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <LineChart data={monthlyComparison} margin={{ top: 20, right: 12, left: 4, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
@@ -223,6 +223,7 @@ export function RuralUrbanSection({
                   stroke="#14B8A6"
                   strokeWidth={2.5}
                   dot={{ r: 3 }}
+                  isAnimationActive={false}
                   connectNulls
                 />
                 <Line
@@ -232,6 +233,7 @@ export function RuralUrbanSection({
                   strokeWidth={2.5}
                   strokeDasharray="6 3"
                   dot={{ r: 3 }}
+                  isAnimationActive={false}
                   connectNulls
                 />
               </LineChart>

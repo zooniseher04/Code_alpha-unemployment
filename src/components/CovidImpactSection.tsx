@@ -95,7 +95,7 @@ export function CovidImpactSection({
   const divergingChartHeight = Math.max(520, divergingData.length * 26);
 
   return (
-    <section id="covid-impact" className="space-y-6" aria-label="Covid-19 Lockdown Impact">
+    <section className="space-y-6" aria-label="Covid-19 Lockdown Impact">
       {/* Headline Callout Card */}
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-[#111827]">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -155,7 +155,7 @@ export function CovidImpactSection({
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Diverging Bar Chart (Every state labelled, eligible states only) */}
-        <div className="xl:col-span-7">
+        <div className="min-w-0 xl:col-span-7">
           <ChartCard
             eyebrow="Verified State Rankings"
             eyebrowTone="coral"
@@ -172,8 +172,8 @@ export function CovidImpactSection({
             isEmpty={divergingData.length === 0}
             onResetFilters={onResetFilters}
           >
-            <div style={{ height: `${divergingChartHeight}px` }} className="w-full">
-              <ResponsiveContainer width="100%" height="100%">
+            <div style={{ height: `${divergingChartHeight}px` }} className="w-full min-w-0">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart
                   data={divergingData}
                   layout="vertical"
@@ -215,6 +215,7 @@ export function CovidImpactSection({
                   <Bar
                     dataKey="changePp"
                     radius={[4, 4, 4, 4]}
+                    isAnimationActive={false}
                     onClick={(entry) => {
                       const st = (entry as unknown as { payload?: { state?: string } })?.payload?.state;
                       if (st) onSelectState(st);
@@ -249,7 +250,7 @@ export function CovidImpactSection({
         </div>
 
         {/* Before / After Slope Chart */}
-        <div className="xl:col-span-5">
+        <div className="min-w-0 xl:col-span-5">
           <ChartCard
             eyebrow="Before & After Comparison"
             eyebrowTone="indigo"

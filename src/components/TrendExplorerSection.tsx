@@ -160,7 +160,6 @@ export function TrendExplorerSection({
 
   return (
     <ChartCard
-      id="trends"
       eyebrow="Time-Series Explorer"
       eyebrowTone="indigo"
       ariaLabel="Monthly trend explorer"
@@ -252,8 +251,8 @@ export function TrendExplorerSection({
         </div>
       }
     >
-      <div className="h-80 w-full sm:h-96">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="h-80 w-full min-w-0 sm:h-96">
+        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <LineChart data={chartData} margin={{ top: 22, right: 14, left: 4, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
             <XAxis
@@ -339,6 +338,7 @@ export function TrendExplorerSection({
               strokeWidth={2.75}
               dot={{ r: 3.5, fill: primaryColor }}
               activeDot={{ r: 5 }}
+              isAnimationActive={false}
             />
 
             {metric === 'unemp_rate' && compareStates.length === 0 && (
@@ -354,6 +354,7 @@ export function TrendExplorerSection({
                 strokeWidth={1.75}
                 strokeDasharray="5 4"
                 dot={false}
+                isAnimationActive={false}
               />
             )}
 
@@ -367,6 +368,7 @@ export function TrendExplorerSection({
                 strokeWidth={2}
                 strokeDasharray={COMPARE_DASHES[idx % COMPARE_DASHES.length]}
                 dot={{ r: 2.5 }}
+                isAnimationActive={false}
                 connectNulls
               />
             ))}

@@ -105,7 +105,6 @@ export function DataTableSection({
 
   return (
     <section
-      id="data-table"
       aria-label="Cleaned data explorer and exports"
       className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-[#111827]"
     >

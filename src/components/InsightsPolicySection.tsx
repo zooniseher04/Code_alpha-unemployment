@@ -20,7 +20,6 @@ function getStatColorClass(id: string): string {
 export function InsightsPolicySection({ insights }: InsightsPolicySectionProps) {
   return (
     <section
-      id="insights"
       aria-label="Data-driven insights and policy suggestions"
       className="space-y-6"
     >

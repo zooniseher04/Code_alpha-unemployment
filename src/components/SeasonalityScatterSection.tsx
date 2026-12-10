@@ -199,8 +199,8 @@ export function SeasonalityScatterSection({
                 </div>
               }
             >
-              <div className="h-72 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-72 w-full min-w-0">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <BarChart
                     data={seasonalityStats.map((s) => ({
                       monthName: s.monthName,
@@ -232,7 +232,7 @@ export function SeasonalityScatterSection({
                       }}
                       formatter={(v: unknown) => [`${Number(v).toFixed(1)}%`, 'Month Avg']}
                     />
-                    <Bar dataKey="mean" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="mean" radius={[4, 4, 0, 0]} isAnimationActive={false}>
                       {seasonalityStats.map((entry) => {
                         const isShockMonth =
                           !excludeLockdown &&
@@ -435,8 +435,8 @@ export function SeasonalityScatterSection({
             </div>
           }
         >
-          <div className="h-80 w-full sm:h-96">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-80 w-full min-w-0 sm:h-96">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <ScatterChart margin={{ top: 12, right: 12, left: 0, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} />
                 <XAxis
@@ -507,6 +507,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Pre-Covid']}
                     fillOpacity={0.6}
                     shape="circle"
+                    isAnimationActive={false}
                   />
                 )}
                 {scatterGrouped.preUrban.length > 0 && (
@@ -516,6 +517,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Pre-Covid']}
                     fillOpacity={0.6}
                     shape="triangle"
+                    isAnimationActive={false}
                   />
                 )}
                 {scatterGrouped.covidRural.length > 0 && (
@@ -525,6 +527,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Covid-hit']}
                     fillOpacity={0.6}
                     shape="circle"
+                    isAnimationActive={false}
                   />
                 )}
                 {scatterGrouped.covidUrban.length > 0 && (
@@ -534,6 +537,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Covid-hit']}
                     fillOpacity={0.6}
                     shape="triangle"
+                    isAnimationActive={false}
                   />
                 )}
                 {scatterGrouped.recRural.length > 0 && (
@@ -543,6 +547,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Recovery']}
                     fillOpacity={0.6}
                     shape="circle"
+                    isAnimationActive={false}
                   />
                 )}
                 {scatterGrouped.recUrban.length > 0 && (
@@ -552,6 +557,7 @@ export function SeasonalityScatterSection({
                     fill={PERIOD_COLORS['Recovery']}
                     fillOpacity={0.6}
                     shape="triangle"
+                    isAnimationActive={false}
                   />
                 )}
               </ScatterChart>
